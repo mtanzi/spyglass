@@ -99,6 +99,30 @@ main:focus { outline: none; }
   main { padding: 12px 16px; }
 }
 
+/* Command palette (⌘K): a modal over the page. Rows are options; the selected one reads like the current page in the sidebar. */
+.palette-trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 0; padding: 2px 8px; color: var(--muted); background: var(--bg); }
+.palette-trigger:hover { color: var(--fg); }
+.palette-backdrop { position: fixed; inset: 0; z-index: 30; display: flex; justify-content: center; align-items: flex-start; box-sizing: border-box; padding: min(14dvh, 8rem) 8px 8px; background: light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6)); }
+.palette { display: flex; flex-direction: column; width: min(40rem, 100%); max-height: min(30rem, 100%); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
+.palette-input { flex: none; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; background: transparent; font-size: var(--text-lg); }
+.palette-input:focus-visible { outline-offset: -2px; }
+.palette-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.palette-heading { padding: 8px 8px 4px; color: var(--muted); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; }
+.palette-option { display: flex; align-items: center; gap: 8px; min-block-size: 2rem; box-sizing: border-box; padding: 4px 8px; border-radius: var(--radius); cursor: pointer; }
+.palette-option[aria-selected='true'] { background: var(--bg-active); box-shadow: inset 2px 0 0 var(--accent); }
+.palette-option:focus-visible { outline-offset: -2px; }
+.palette-option .kind { width: 4.75em; box-sizing: border-box; text-align: center; }
+.palette-label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-detail { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: var(--text-sm); }
+.palette mark { background: transparent; color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+.palette-empty { margin: 0; padding: 16px 12px; color: var(--muted); }
+.palette-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; border-top: 1px solid var(--border-subtle); color: var(--muted); font-size: var(--text-xs); }
+.palette-keys kbd { margin-right: 2px; }
+.palette-status-error { color: var(--error); }
+@media (max-width: 30em) {
+  .palette-detail, .palette-keys { display: none; }
+}
+
 /* Page header, breadcrumbs, toolbar. */
 .view-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
 .crumbs { display: flex; gap: 6px; color: var(--muted); margin-bottom: 6px; min-width: 0; }
@@ -525,7 +549,8 @@ main:focus { outline: none; }
 /* Forced colours: the system palette replaces ours. Focus and the current page use system colours, and only the marks whose colour is the information keep their own. */
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
-  .app-sidebar a[aria-current='page'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .app-sidebar a[aria-current='page'], .palette-option[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .palette-option[aria-selected='true'] .dim, .palette-option[aria-selected='true'] mark { color: HighlightText; }
   .state-loading::before { border-color: GrayText; border-top-color: Highlight; }
   .swatch, .bar-cell .bar, .volume-chart .bar, .ranked-bar > span, .sparkline polyline, .sparkline circle, .month-bar, .punch-dot, .punch-key { forced-color-adjust: none; }
   .month-value, .month-axis, .month-note, .month-best, .punch-axis { fill: CanvasText; }
