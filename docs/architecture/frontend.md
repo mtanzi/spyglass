@@ -150,7 +150,7 @@ The filter panel (`FilterMenu.tsx`) and the column menu (`DataTable.tsx`) are na
 - **Keyboard.** Focus starts in the search field. ArrowDown and ArrowUp move the selection onto the results with the shared `useRowNavigation` (so Home, End and PageUp/PageDown work there too); typing on a result goes back to the field; Enter opens the selected entry.
 - **No dependency.** The palette is a small in-repo component, so there is no `cmdk`; it uses the colour tokens of `styles.css`.
 
-![The command palette in the dark theme, searching "claude": models, sessions and calls in groups, the first model selected.](../images/command-palette/query-dark.png)
+![The command palette in the dark theme, searching "5": models, sessions (matched on their start time) and calls (matched on their id) in groups, the first model selected.](../images/command-palette/query-dark.png)
 
 ## Routing and URL state
 
