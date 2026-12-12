@@ -76,7 +76,6 @@ export function callItem(c: CallLike): PaletteItem {
     id: c.id,
     label: c.id,
     detail: [c.model, c.client, start].filter(Boolean).join(' · '),
-    extra: `${c.model} ${c.client} ${start}`,
   }
 }
 

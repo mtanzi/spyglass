@@ -53,6 +53,13 @@ test('a call is found by a part of its id', () => {
   expect(hit?.items.map((i) => i.id)).toEqual(['0190a1b2-0000-7000-8000-00000000abcd'])
 })
 
+test('a call is not found by its model, client or start time', () => {
+  const calls = (q: string) => searchPalette(sources, [], q).find((g) => g.heading === 'Calls')
+  expect(calls('claude-opus')).toBeUndefined()
+  expect(calls('sdk')).toBeUndefined()
+  expect(calls('2026-12-03 14:05')).toBeUndefined()
+})
+
 test('a query ranks each kind on its own and drops the kinds with no hit', () => {
   expect(headings('haiku')).toEqual(['Models'])
   expect(headings('cost')).toEqual(['Views'])
