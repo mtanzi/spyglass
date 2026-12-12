@@ -2,6 +2,13 @@
 
 Notable changes to Spyglass. Release 0.1.0 and earlier are described in their [GitHub release notes](https://github.com/mtanzi/spyglass/releases).
 
+## [0.17.0](https://github.com/mtanzi/spyglass/compare/v0.16.0...v0.17.0) (2026-12-12)
+
+
+### Features
+
+* **web:** add a ⌘K command palette to jump to a view, model, session or call ([#200](https://github.com/mtanzi/spyglass/issues/200)) ([9662a61](https://github.com/mtanzi/spyglass/commit/9662a612da50f1b3be4622e8e53d7163af24314c))
+
 ## [0.16.0](https://github.com/mtanzi/spyglass/compare/v0.15.0...v0.16.0) (2026-11-27)
 
 
