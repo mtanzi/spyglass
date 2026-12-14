@@ -4,6 +4,12 @@ name: tier-a-automerge
 # GitHub merges only after the required checks on main pass. Never checks out
 # or runs PR code. The label alone decides: no file check. Not a required
 # check. Skips Dependabot PRs, which dependabot-automerge handles.
+#
+# Auto-merge runs with RELEASE_PLEASE_TOKEN, not the built-in GITHUB_TOKEN. GitHub
+# merges as the identity that enabled auto-merge, and a push made with
+# GITHUB_TOKEN does not start other workflows. A merge by github-actions[bot]
+# therefore never started Release Please on main (no tag, release or image for
+# 0.17.0). A token owned by a user makes the merge start the push workflows.
 on:
   pull_request:
     types: [labeled, unlabeled, synchronize, reopened]
@@ -23,7 +29,7 @@ jobs:
     steps:
       - name: Enable or disable auto-merge
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
@@ -33,6 +39,11 @@ jobs:
           if [ "$HEAD_REPO" != "$REPO" ]; then
             echo "PR is from a fork (read-only token): skipping."; exit 0
           fi
+          # Auto-merge is enabled as the token's owner, so that login marks the
+          # auto-merge this workflow enabled.
+          if ! me=$(gh api user -q .login) || [ -z "$me" ]; then
+            echo "Cannot read the token identity (missing or expired RELEASE_PLEASE_TOKEN?)."; exit 1
+          fi
           if [ "$HAS_LABEL" != "true" ]; then
             # Only undo auto-merge this workflow enabled. Read the PR state, not the
             # event: the concurrency group can drop a pending "unlabeled" run.
@@ -41,10 +52,9 @@ jobs:
               echo "Cannot read auto-merge state."
               gh pr merge "$PR" -R "$REPO" --disable-auto || true; exit 1
             fi
-            case "$by" in
-              github-actions|github-actions\[bot\])
-                gh pr merge "$PR" -R "$REPO" --disable-auto ;;
-            esac
+            if [ "$by" = "$me" ]; then
+              gh pr merge "$PR" -R "$REPO" --disable-auto
+            fi
             exit 0
           fi
           gh pr merge "$PR" -R "$REPO" --auto --squash --match-head-commit "$HEAD_SHA"
