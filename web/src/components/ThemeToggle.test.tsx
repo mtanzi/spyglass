@@ -1,10 +1,14 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import initScript from '../../public/theme-init.js?raw'
 import { THEME_STORAGE_KEY } from '../lib/theme'
 import { ThemeToggle } from './ThemeToggle'
 
 const root = document.documentElement
+
+// Newer jsdom versions provide matchMedia and older ones do not. Start every test
+// without it, so a test that wants a system scheme has to stub one.
+beforeEach(() => vi.stubGlobal('matchMedia', undefined))
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -104,6 +108,13 @@ test('the System button names the scheme in use and follows the system', () => {
   expect(pressed()).toEqual(['System (light)'])
   fireEvent.click(screen.getByRole('button', { name: 'Dark' }))
   expect(screen.getByRole('button', { name: 'System (light)' })).toBeTruthy()
+})
+
+test('without matchMedia the System button names no scheme', () => {
+  Reflect.deleteProperty(window, 'matchMedia')
+  expect('matchMedia' in window).toBe(false)
+  render(<ThemeToggle />)
+  expect(pressed()).toEqual(['System'])
 })
 
 test('another tab changing the choice updates this one', () => {
