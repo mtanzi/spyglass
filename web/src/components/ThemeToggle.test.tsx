@@ -1,10 +1,14 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import initScript from '../../public/theme-init.js?raw'
 import { THEME_STORAGE_KEY } from '../lib/theme'
 import { ThemeToggle } from './ThemeToggle'
 
 const root = document.documentElement
+
+// Newer jsdom versions provide matchMedia and older ones do not. Start every test
+// without it, so a test that wants a system scheme has to stub one.
+beforeEach(() => vi.stubGlobal('matchMedia', undefined))
 
 afterEach(() => {
   vi.restoreAllMocks()
