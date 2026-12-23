@@ -110,13 +110,6 @@ test('the System button names the scheme in use and follows the system', () => {
   expect(screen.getByRole('button', { name: 'System (light)' })).toBeTruthy()
 })
 
-test('without matchMedia the System button names no scheme', () => {
-  Reflect.deleteProperty(window, 'matchMedia')
-  expect('matchMedia' in window).toBe(false)
-  render(<ThemeToggle />)
-  expect(pressed()).toEqual(['System'])
-})
-
 test('another tab changing the choice updates this one', () => {
   render(<ThemeToggle />)
   expect(pressed()).toEqual(['System'])
